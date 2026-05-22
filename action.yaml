@@ -6,6 +6,10 @@ inputs:
     description: 'Path to Kaniko executor binary on the host'
     default: 'kaniko'
     required: true
+  kaniko-dir:
+    description: 'Path to the kaniko directory (--kaniko-dir). This takes precedence over the KANIKO_DIR environment variable'
+    default: '/kaniko'
+    required: false
   cache:
     description: Enable caching layers
     required: true

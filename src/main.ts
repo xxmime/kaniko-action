@@ -4,6 +4,7 @@ import { run } from './run.js'
 const main = async (): Promise<void> => {
   const outputs = await run({
     executorPath: core.getInput('executor-path', { required: true }),
+    kanikoDir: core.getInput('kaniko-dir'),
     cache: core.getBooleanInput('cache'),
     cacheRepository: core.getInput('cache-repository'),
     cacheDir: core.getInput('cache-dir'),

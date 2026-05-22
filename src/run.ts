@@ -5,6 +5,7 @@ import * as exec from '@actions/exec'
 
 type Inputs = {
   executorPath: string
+  kanikoDir: string
   cache: boolean
   cacheRepository: string
   cacheDir: string
@@ -105,12 +106,17 @@ const appendKanikoFlags = (args: string[], inputs: Inputs) => {
   if (inputs.verbosity) {
     args.push('--verbosity', inputs.verbosity)
   }
+  if (inputs.kanikoDir) {
+    args.push('--kaniko-dir', inputs.kanikoDir)
+  }
   if (inputs.tarPath) {
     args.push('--tar-path', inputs.tarPath)
   }
   if (inputs.ociLayoutPath) {
     args.push('--oci-layout-path', inputs.ociLayoutPath)
   }
+
+  args.push('--cleanup')
 
   args.push(...inputs.kanikoArgs)
 }
