@@ -31016,6 +31016,7 @@ const appendKanikoFlags = (args, inputs) => {
         args.push('--oci-layout-path', inputs.ociLayoutPath);
     }
     args.push('--cleanup');
+    args.push('--force');
     args.push(...inputs.kanikoArgs);
 };
 const readDigestFile = async (p) => {

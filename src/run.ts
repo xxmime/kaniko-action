@@ -117,6 +117,7 @@ const appendKanikoFlags = (args: string[], inputs: Inputs) => {
   }
 
   args.push('--cleanup')
+  args.push('--force')
 
   args.push(...inputs.kanikoArgs)
 }
