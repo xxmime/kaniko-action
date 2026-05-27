@@ -23,6 +23,9 @@ type Inputs = {
   target: string
   tarPath: string
   ociLayoutPath: string
+  sandbox: boolean
+  cleanup: boolean
+  force: boolean
 }
 
 type Outputs = {
@@ -115,10 +118,15 @@ const appendKanikoFlags = (args: string[], inputs: Inputs) => {
   if (inputs.ociLayoutPath) {
     args.push('--oci-layout-path', inputs.ociLayoutPath)
   }
-
-  args.push('--cleanup')
-  args.push('--force')
-  args.push('--ignore-path', '/bin')
+  if (inputs.sandbox) {
+    args.push('--sandbox')
+  }
+  if (inputs.cleanup) {
+    args.push('--cleanup')
+  }
+  if (inputs.force) {
+    args.push('--force')
+  }
 
   args.push(...inputs.kanikoArgs)
 }

@@ -22,6 +22,9 @@ const main = async (): Promise<void> => {
     target: core.getInput('target'),
     tarPath: core.getInput('tar-path'),
     ociLayoutPath: core.getInput('oci-layout-path'),
+    sandbox: core.getBooleanInput('sandbox'),
+    cleanup: core.getBooleanInput('cleanup'),
+    force: core.getBooleanInput('force'),
   })
   if (outputs.digest) {
     core.setOutput('digest', outputs.digest)

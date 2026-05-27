@@ -31015,9 +31015,15 @@ const appendKanikoFlags = (args, inputs) => {
     if (inputs.ociLayoutPath) {
         args.push('--oci-layout-path', inputs.ociLayoutPath);
     }
-    args.push('--cleanup');
-    args.push('--force');
-    args.push('--ignore-path', '/bin');
+    if (inputs.sandbox) {
+        args.push('--sandbox');
+    }
+    if (inputs.cleanup) {
+        args.push('--cleanup');
+    }
+    if (inputs.force) {
+        args.push('--force');
+    }
     args.push(...inputs.kanikoArgs);
 };
 const readDigestFile = async (p) => {
@@ -31053,6 +31059,9 @@ const main = async () => {
         target: getInput('target'),
         tarPath: getInput('tar-path'),
         ociLayoutPath: getInput('oci-layout-path'),
+        sandbox: getBooleanInput('sandbox'),
+        cleanup: getBooleanInput('cleanup'),
+        force: getBooleanInput('force'),
     });
     if (outputs.digest) {
         setOutput('digest', outputs.digest);

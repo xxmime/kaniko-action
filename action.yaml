@@ -25,6 +25,7 @@ inputs:
     required: false
   push-retry:
     description: Number of retries for the push of an image
+    default: '3'
     required: false
   registry-mirror:
     description: Use registry mirror(s) (multiline)
@@ -41,6 +42,18 @@ inputs:
   oci-layout-path:
     description: 'Path to save the built image in OCI layout format (--oci-layout-path). For offline/export use cases'
     required: false
+  sandbox:
+    description: Run the build in a sandbox (--sandbox)
+    required: false
+    default: 'true'
+  cleanup:
+    description: Clean up the filesystem after the build (--cleanup)
+    required: false
+    default: 'true'
+  force:
+    description: Force building outside of a container (--force)
+    required: false
+    default: 'true'
 
   # compatible with https://github.com/docker/build-push-action
   build-args:
