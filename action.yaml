@@ -18,7 +18,7 @@ inputs:
     description: Remote repository for storing cached layers
     required: false
   cache-dir:
-    description: 'Local directory for base image cache (--cache-dir). When set with cache, also enables --no-push-cache for offline builds'
+    description: 'Local directory for base image cache (--cache-dir)'
     required: false
   cache-ttl:
     description: Cache timeout
@@ -52,6 +52,26 @@ inputs:
     default: 'true'
   force:
     description: Force building outside of a container (--force)
+    required: false
+    default: 'true'
+  no-push-cache:
+    description: Do not push cache layers to the registry (--no-push-cache)
+    required: false
+    default: 'true'
+  insecure:
+    description: Push to an insecure registry (--insecure)
+    required: false
+    default: 'true'
+  insecure-pull:
+    description: Pull from an insecure registry (--insecure-pull)
+    required: false
+    default: 'true'
+  skip-tls-verify:
+    description: Skip TLS verification when pushing (--skip-tls-verify)
+    required: false
+    default: 'true'
+  skip-tls-verify-pull:
+    description: Skip TLS verification when pulling (--skip-tls-verify-pull)
     required: false
     default: 'true'
 

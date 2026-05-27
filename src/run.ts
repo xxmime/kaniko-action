@@ -26,6 +26,11 @@ type Inputs = {
   sandbox: boolean
   cleanup: boolean
   force: boolean
+  noPushCache: boolean
+  insecure: boolean
+  insecurePull: boolean
+  skipTlsVerify: boolean
+  skipTlsVerifyPull: boolean
 }
 
 type Outputs = {
@@ -91,11 +96,13 @@ const appendKanikoFlags = (args: string[], inputs: Inputs) => {
     args.push('--cache=true')
     if (inputs.cacheDir) {
       args.push('--cache-dir', inputs.cacheDir)
-      args.push('--no-push-cache')
     }
     if (inputs.cacheRepository) {
       args.push('--cache-repo', inputs.cacheRepository)
     }
+  }
+  if (inputs.noPushCache) {
+    args.push('--no-push-cache')
   }
   if (inputs.cacheTTL) {
     args.push('--cache-ttl', inputs.cacheTTL)
@@ -126,6 +133,18 @@ const appendKanikoFlags = (args: string[], inputs: Inputs) => {
   }
   if (inputs.force) {
     args.push('--force')
+  }
+  if (inputs.insecure) {
+    args.push('--insecure')
+  }
+  if (inputs.insecurePull) {
+    args.push('--insecure-pull')
+  }
+  if (inputs.skipTlsVerify) {
+    args.push('--skip-tls-verify')
+  }
+  if (inputs.skipTlsVerifyPull) {
+    args.push('--skip-tls-verify-pull')
   }
 
   args.push(...inputs.kanikoArgs)

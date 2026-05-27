@@ -30988,11 +30988,13 @@ const appendKanikoFlags = (args, inputs) => {
         args.push('--cache=true');
         if (inputs.cacheDir) {
             args.push('--cache-dir', inputs.cacheDir);
-            args.push('--no-push-cache');
         }
         if (inputs.cacheRepository) {
             args.push('--cache-repo', inputs.cacheRepository);
         }
+    }
+    if (inputs.noPushCache) {
+        args.push('--no-push-cache');
     }
     if (inputs.cacheTTL) {
         args.push('--cache-ttl', inputs.cacheTTL);
@@ -31023,6 +31025,18 @@ const appendKanikoFlags = (args, inputs) => {
     }
     if (inputs.force) {
         args.push('--force');
+    }
+    if (inputs.insecure) {
+        args.push('--insecure');
+    }
+    if (inputs.insecurePull) {
+        args.push('--insecure-pull');
+    }
+    if (inputs.skipTlsVerify) {
+        args.push('--skip-tls-verify');
+    }
+    if (inputs.skipTlsVerifyPull) {
+        args.push('--skip-tls-verify-pull');
     }
     args.push(...inputs.kanikoArgs);
 };
@@ -31062,6 +31076,11 @@ const main = async () => {
         sandbox: getBooleanInput('sandbox'),
         cleanup: getBooleanInput('cleanup'),
         force: getBooleanInput('force'),
+        noPushCache: getBooleanInput('no-push-cache'),
+        insecure: getBooleanInput('insecure'),
+        insecurePull: getBooleanInput('insecure-pull'),
+        skipTlsVerify: getBooleanInput('skip-tls-verify'),
+        skipTlsVerifyPull: getBooleanInput('skip-tls-verify-pull'),
     });
     if (outputs.digest) {
         setOutput('digest', outputs.digest);

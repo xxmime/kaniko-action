@@ -25,6 +25,11 @@ const main = async (): Promise<void> => {
     sandbox: core.getBooleanInput('sandbox'),
     cleanup: core.getBooleanInput('cleanup'),
     force: core.getBooleanInput('force'),
+    noPushCache: core.getBooleanInput('no-push-cache'),
+    insecure: core.getBooleanInput('insecure'),
+    insecurePull: core.getBooleanInput('insecure-pull'),
+    skipTlsVerify: core.getBooleanInput('skip-tls-verify'),
+    skipTlsVerifyPull: core.getBooleanInput('skip-tls-verify-pull'),
   })
   if (outputs.digest) {
     core.setOutput('digest', outputs.digest)
